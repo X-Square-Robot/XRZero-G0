@@ -7,6 +7,7 @@
   <a href="https://github.com/X-Square-Robot/XRZero-G0"><img src="https://img.shields.io/badge/Code-GitHub-black" height="28"></a>
   <a href="https://huggingface.co/datasets/x-square-robot/XRZero-G0-3K"><img src="https://img.shields.io/badge/Dataset-HuggingFace-blue" height="28"></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" height="28"></a>
+  <a href="#citation"><img src="https://img.shields.io/badge/Cite-BibTeX-57606a" alt="BibTeX citation" height="28"></a>
 </p>
 
 XRZero-G0 is a VR-based system for collecting robot-free manipulation demonstrations. It pairs an ergonomic capture interface with a workflow for reviewing demonstrations and studying how to mix human and robot data for policy training. In the reported experiments, a mixture of robot-free demonstrations and a small amount of robot data matched robot-only training at roughly one-twentieth of the data acquisition cost.
@@ -72,3 +73,24 @@ python tools/replay/serve.py --dataset /tmp/xrzero-g0-lerobot
 ```
 
 The converter resamples the original capture timeline to 30 Hz by default, aligns the camera frames, and writes a new dataset directory. The example provides offline kinematic playback. Controller and contact dynamics are separate development milestones.
+
+## Citation
+
+If you use XRZero-G0 in your research, cite the [technical report](https://arxiv.org/abs/2604.13001).
+
+```bibtex
+@misc{wang2026xrzerog0pushingfrontierdexterous,
+  title = {{XRZero-G0}: Pushing the Frontier of Dexterous Robotic Manipulation with Interfaces, Quality and Ratios},
+  author = {James Wang and Primo Pu and Zephyr Fung and Alex Wang and
+            Sam Wang and Bender Deng and Kevin Wang and Zivid Liu and
+            Chris Pan and Panda Yang and Andy Zhai and Lucy Liang and
+            Shalfun Li and Johnny Sun and Jacky Xu and Will Tian and
+            Kai Yan and Kohler Ye and Scott Li and Qian Wang and
+            Roy Gan and Hao Wang},
+  year = {2026},
+  eprint = {2604.13001},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2604.13001}
+}
+```
