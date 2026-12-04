@@ -9,7 +9,7 @@
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" height="28"></a>
 </p>
 
-> **XRZero-G0** is a hardware-software co-designed framework for scalable, high-fidelity, and ergonomic robot-free data collection. By systematically addressing the "quality black-box" and establishing empirical **Data Mixing Laws**, XRZero-G0 achieves performance comparable to purely real-robot datasets at **1/20th of the acquisition cost**.
+XRZero-G0 is a VR-based system for collecting robot-free manipulation demonstrations. It pairs an ergonomic capture interface with a workflow for reviewing demonstrations and studying how to mix human and robot data for policy training. In the reported experiments, a mixture of robot-free demonstrations and a small amount of robot data matched robot-only training at roughly one-twentieth of the data acquisition cost.
 
 <div align="center">
   <img src="imgs/head.png" alt="XRZero-G0 Teaser" width="100%">
@@ -18,6 +18,11 @@
 
 ---
 
+## News
+
+- **2026-12-05** — Added an English replay viewer, a LeRobot v3 converter, and a bundled VR sample for offline playback.
+- **2026-04-14** — The XRZero-G0 technical report was posted to [arXiv](https://arxiv.org/abs/2604.13001).
+
 ## ✨ Highlights
 * 🕹️ **Ergonomic Decoupled Interface**
 * 🛡️ **Closed-Loop Quality Verification**
@@ -25,7 +30,44 @@
 * 🌍 **Zero-Shot Cross-Embodiment**
 
 ## 📦 The G0-Dataset
-Using the XRZero-G0 framework, we have collected one of the most comprehensive human-centric embodied datasets to date.
+The technical report describes the dataset collected with XRZero-G0. A public video collection is available as [XRZero-G0-3K on Hugging Face](https://huggingface.co/datasets/x-square-robot/XRZero-G0-3K).
 * **Scale:** High-fidelity, multi-modal data.
 * **Diversity:** **3,000 distinct manipulation tasks** following a pronounced long-tail distribution (from fundamental operations to fine-grained semantic tasks).
 * **Throughput:** Operators achieved a peak collection speed of up to **93.2 episodes per hour**.
+
+## Episode Replay
+
+The English viewer reads [LeRobotDataset v3.0](https://huggingface.co/docs/lerobot/lerobot-dataset-v3) Parquet tables, episode metadata, and MP4 shards. The viewer opens the bundled [VR storage-box sample](data/vr-storage-box/) by default. Use a dataset produced by the converter or one with the [same feature schema](examples/vr-storage-box/) to replay your own episode.
+
+### Start the viewer
+
+Install Python 3.10 or newer and Node.js 20 or newer. Run the following from the repository root.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r tools/replay/requirements.txt
+npm ci --prefix tools/replay
+python tools/replay/serve.py
+```
+
+Open [http://127.0.0.1:8871](http://127.0.0.1:8871/). The viewer starts with three synchronized cameras and two target trajectories. Press **Play** or drag the timeline. The six action plots show wrist position, orientation, and gripper signals for both hands. Select a point on a plot to pause and seek to that time. Choose **Workspace fit** to compare retargeting modes.
+
+On a remote machine, forward the loopback port through SSH before opening the same URL locally.
+
+```bash
+ssh -N -L 8871:127.0.0.1:8871 <development-host>
+```
+
+To display the EX001 robot, pass `--model /path/to/ex001_robot.urdf` when starting the viewer. Keep the model's referenced meshes next to the URDF at their relative paths. The target trajectories work without the robot asset.
+
+### Convert an XRZero-G0 recording
+
+Place your source streams and offline retargeting inputs in the [sample layout](examples/vr-storage-box/), then run the conversion against that directory.
+
+```bash
+python tools/replay/convert.py examples/vr-storage-box --output /tmp/xrzero-g0-lerobot
+python tools/replay/serve.py --dataset /tmp/xrzero-g0-lerobot
+```
+
+The converter resamples the original capture timeline to 30 Hz by default, aligns the camera frames, and writes a new dataset directory. The example provides offline kinematic playback. Controller and contact dynamics are separate development milestones.

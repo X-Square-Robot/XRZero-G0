@@ -1,0 +1,8 @@
+{
+  "name": "xrzero-g0-replay",
+  "private": true,
+  "dependencies": {
+    "three": "0.160.0",
+    "urdf-loader": "0.12.7"
+  }
+}

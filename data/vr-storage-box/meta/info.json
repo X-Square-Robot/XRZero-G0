@@ -1,0 +1,294 @@
+{
+  "codebase_version": "v3.0",
+  "robot_type": "xrzero_g0_vr",
+  "total_episodes": 1,
+  "total_frames": 712,
+  "total_tasks": 1,
+  "chunks_size": 1000,
+  "data_files_size_in_mb": 100,
+  "video_files_size_in_mb": 200,
+  "fps": 30,
+  "splits": {
+    "train": "0:1"
+  },
+  "data_path": "data/chunk-{chunk_index:03d}/file-{file_index:03d}.parquet",
+  "video_path": "videos/{video_key}/chunk-{chunk_index:03d}/file-{file_index:03d}.mp4",
+  "features": {
+    "observation.state": {
+      "dtype": "float32",
+      "shape": [
+        14
+      ],
+      "names": [
+        "left.x",
+        "left.y",
+        "left.z",
+        "left.roll",
+        "left.pitch",
+        "left.yaw",
+        "left.gripper",
+        "right.x",
+        "right.y",
+        "right.z",
+        "right.roll",
+        "right.pitch",
+        "right.yaw",
+        "right.gripper"
+      ]
+    },
+    "observation.xrzero.hands_world": {
+      "dtype": "float32",
+      "shape": [
+        14
+      ],
+      "names": [
+        "left.x",
+        "left.y",
+        "left.z",
+        "left.roll",
+        "left.pitch",
+        "left.yaw",
+        "left.gripper",
+        "right.x",
+        "right.y",
+        "right.z",
+        "right.roll",
+        "right.pitch",
+        "right.yaw",
+        "right.gripper"
+      ]
+    },
+    "observation.xrzero.head_world": {
+      "dtype": "float32",
+      "shape": [
+        6
+      ],
+      "names": [
+        "x",
+        "y",
+        "z",
+        "roll",
+        "pitch",
+        "yaw"
+      ]
+    },
+    "simulation.raw.joints": {
+      "dtype": "float32",
+      "shape": [
+        21
+      ],
+      "names": [
+        "lift_joint",
+        "head_yaw_joint",
+        "head_pitch_joint",
+        "left_arm_joint1",
+        "left_arm_joint2",
+        "left_arm_joint3",
+        "left_arm_joint4",
+        "left_arm_joint5",
+        "left_arm_joint6",
+        "right_arm_joint1",
+        "right_arm_joint2",
+        "right_arm_joint3",
+        "right_arm_joint4",
+        "right_arm_joint5",
+        "right_arm_joint6",
+        "left_arm_gripper",
+        "right_arm_gripper",
+        "left_arm_gripper_left_joint",
+        "left_arm_gripper_right_joint",
+        "right_arm_gripper_left_joint",
+        "right_arm_gripper_right_joint"
+      ]
+    },
+    "simulation.raw.targets": {
+      "dtype": "float32",
+      "shape": [
+        6
+      ],
+      "names": [
+        "left.x",
+        "left.y",
+        "left.z",
+        "right.x",
+        "right.y",
+        "right.z"
+      ]
+    },
+    "simulation.raw.ik": {
+      "dtype": "float32",
+      "shape": [
+        6
+      ],
+      "names": [
+        "left_valid",
+        "right_valid",
+        "left_error_mm",
+        "right_error_mm",
+        "left_error_deg",
+        "right_error_deg"
+      ]
+    },
+    "simulation.adapt.joints": {
+      "dtype": "float32",
+      "shape": [
+        21
+      ],
+      "names": [
+        "lift_joint",
+        "head_yaw_joint",
+        "head_pitch_joint",
+        "left_arm_joint1",
+        "left_arm_joint2",
+        "left_arm_joint3",
+        "left_arm_joint4",
+        "left_arm_joint5",
+        "left_arm_joint6",
+        "right_arm_joint1",
+        "right_arm_joint2",
+        "right_arm_joint3",
+        "right_arm_joint4",
+        "right_arm_joint5",
+        "right_arm_joint6",
+        "left_arm_gripper",
+        "right_arm_gripper",
+        "left_arm_gripper_left_joint",
+        "left_arm_gripper_right_joint",
+        "right_arm_gripper_left_joint",
+        "right_arm_gripper_right_joint"
+      ]
+    },
+    "simulation.adapt.targets": {
+      "dtype": "float32",
+      "shape": [
+        6
+      ],
+      "names": [
+        "left.x",
+        "left.y",
+        "left.z",
+        "right.x",
+        "right.y",
+        "right.z"
+      ]
+    },
+    "simulation.adapt.ik": {
+      "dtype": "float32",
+      "shape": [
+        6
+      ],
+      "names": [
+        "left_valid",
+        "right_valid",
+        "left_error_mm",
+        "right_error_mm",
+        "left_error_deg",
+        "right_error_deg"
+      ]
+    },
+    "timestamp": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "frame_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "episode_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "task_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "observation.images.head": {
+      "dtype": "video",
+      "shape": [
+        720,
+        1280,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "video.height": 720,
+        "video.width": 1280,
+        "video.channels": 3,
+        "video.fps": 30,
+        "video.codec": "h264",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "has_audio": false
+      }
+    },
+    "observation.images.left_wrist": {
+      "dtype": "video",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "video.height": 480,
+        "video.width": 640,
+        "video.channels": 3,
+        "video.fps": 30,
+        "video.codec": "h264",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "has_audio": false
+      }
+    },
+    "observation.images.right_wrist": {
+      "dtype": "video",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "video.height": 480,
+        "video.width": 640,
+        "video.channels": 3,
+        "video.fps": 30,
+        "video.codec": "h264",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "has_audio": false
+      }
+    }
+  }
+}

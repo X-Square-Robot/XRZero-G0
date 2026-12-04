@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XRZero-G0 | LeRobot Replay</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="importmap">
+  {"imports":{"three":"/vendor/three/build/three.module.js",
+    "three/addons/":"/vendor/three/examples/jsm/",
+    "three/examples/jsm/":"/vendor/three/examples/jsm/",
+    "urdf-loader":"/vendor/urdf-loader/src/URDFLoader.js"}}
+  </script>
+  <script type="module" src="app.js?v=2"></script>
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <p class="project">XRZero-G0 / LeRobot Replay</p>
+    <h1 id="task">Episode replay</h1>
+    <p id="summary">Loading episode…</p>
+  </header>
+  <div class="workspace">
+    <section aria-labelledby="recording">
+      <h2 id="recording">VR recording</h2>
+      <div class="cameras">
+        <figure><video id="head" muted playsinline preload="auto" aria-label="Head camera"></video><figcaption>Head camera</figcaption></figure>
+        <figure><video id="left_wrist" muted playsinline preload="auto" aria-label="Left wrist camera"></video><figcaption>Left wrist</figcaption></figure>
+        <figure><video id="right_wrist" muted playsinline preload="auto" aria-label="Right wrist camera"></video><figcaption>Right wrist</figcaption></figure>
+      </div>
+    </section>
+    <section aria-labelledby="kinematics">
+      <div class="section-heading">
+        <h2 id="kinematics">Kinematic replay</h2>
+        <label for="mode">Retargeting</label>
+        <select id="mode"><option value="raw">Recorded scale</option><option value="adapt">Workspace fit</option></select>
+      </div>
+      <div class="scene">
+        <canvas id="scene-canvas" aria-label="Interactive three-dimensional hand trajectories and optional EX001 robot" role="img"></canvas>
+        <p id="model-status" role="status"></p>
+      </div>
+      <div class="readouts">
+        <p><span class="left-key">Left hand</span> <output id="left-error">—</output></p>
+        <p><span class="right-key">Right hand</span> <output id="right-error">—</output></p>
+      </div>
+    </section>
+  </div>
+  <div class="transport" aria-label="Playback controls">
+    <button id="play" type="button" disabled>Play</button>
+    <button id="restart" type="button" disabled>Restart</button>
+    <label for="speed">Speed</label>
+    <select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    <input id="timeline" type="range" min="0" max="0" step="any" value="0" aria-label="Episode timeline">
+    <output id="time" for="timeline">0.00 s</output>
+  </div>
+  <section class="action-traces" aria-labelledby="action-traces-title">
+    <h2 id="action-traces-title">Action traces</h2>
+    <div class="trace-hand">
+      <h3>Left hand</h3>
+      <div class="trace-grid" id="left-traces"></div>
+    </div>
+    <div class="trace-hand">
+      <h3>Right hand</h3>
+      <div class="trace-grid" id="right-traces"></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
