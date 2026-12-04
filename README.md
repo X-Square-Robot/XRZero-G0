@@ -20,7 +20,8 @@ XRZero-G0 is a VR-based system for collecting robot-free manipulation demonstrat
 
 ## News
 
-- **2026-12-05** — Added an English replay viewer, a LeRobot v3 converter, and a bundled VR sample for offline playback.
+- **2026-12-05** — Added the UMI Viewer, a LeRobot v3 converter, and a bundled VR sample for offline playback.
+- **Public dataset release** — [XRZero-G0-3K](https://huggingface.co/datasets/x-square-robot/XRZero-G0-3K) is available on Hugging Face with **10,726 videos** in the training split.
 - **2026-04-14** — The XRZero-G0 technical report was posted to [arXiv](https://arxiv.org/abs/2604.13001).
 
 ## ✨ Highlights
@@ -37,9 +38,9 @@ The technical report describes the dataset collected with XRZero-G0. A public vi
 
 ## Episode Replay
 
-The English viewer reads [LeRobotDataset v3.0](https://huggingface.co/docs/lerobot/lerobot-dataset-v3) Parquet tables, episode metadata, and MP4 shards. The viewer opens the bundled [VR storage-box sample](data/vr-storage-box/) by default. Use a dataset produced by the converter or one with the [same feature schema](examples/vr-storage-box/) to replay your own episode.
+The UMI Viewer reads [LeRobotDataset v3.0](https://huggingface.co/docs/lerobot/lerobot-dataset-v3) Parquet tables, episode metadata, and MP4 shards. The viewer opens the bundled [VR storage-box sample](data/vr-storage-box/) by default. Use a dataset produced by the converter or one with the [same feature schema](examples/vr-storage-box/) to replay your own episode.
 
-### Start the viewer
+### Start the UMI Viewer
 
 Install Python 3.10 or newer and Node.js 20 or newer. Run the following from the repository root.
 

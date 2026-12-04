@@ -1,4 +1,4 @@
-"""Serve the English replay viewer directly from LeRobot v3 shards."""
+"""Serve the UMI Viewer directly from LeRobot v3 shards."""
 import argparse
 import json
 import mimetypes
