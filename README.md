@@ -21,7 +21,7 @@ XRZero-G0 is a VR-based system for collecting robot-free manipulation demonstrat
 ## News
 
 - **2026-12-05** — Added the UMI Viewer, a LeRobot v3 converter, and a bundled VR sample for offline playback.
-- **Public dataset release** — [XRZero-G0-3K](https://huggingface.co/datasets/x-square-robot/XRZero-G0-3K) is available on Hugging Face with **10,726 videos** in the training split.
+- **2026-06-15** — Released [XRZero-G0-3K](https://huggingface.co/datasets/x-square-robot/XRZero-G0-3K) on Hugging Face with **3,693 indexed robot-free demonstration episodes** across **20 tasks**.
 - **2026-04-14** — The XRZero-G0 technical report was posted to [arXiv](https://arxiv.org/abs/2604.13001).
 
 ## ✨ Highlights
@@ -31,7 +31,7 @@ XRZero-G0 is a VR-based system for collecting robot-free manipulation demonstrat
 * 🌍 **Zero-Shot Cross-Embodiment**
 
 ## 📦 The G0-Dataset
-The technical report describes the dataset collected with XRZero-G0. A public video collection is available as [XRZero-G0-3K on Hugging Face](https://huggingface.co/datasets/x-square-robot/XRZero-G0-3K).
+The figures below describe the broader G0-Dataset from the technical report. [XRZero-G0-3K](https://huggingface.co/datasets/x-square-robot/XRZero-G0-3K) is a publicly available subset.
 * **Scale:** High-fidelity, multi-modal data.
 * **Diversity:** **3,000 distinct manipulation tasks** following a pronounced long-tail distribution (from fundamental operations to fine-grained semantic tasks).
 * **Throughput:** Operators achieved a peak collection speed of up to **93.2 episodes per hour**.
