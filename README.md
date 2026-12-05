@@ -21,7 +21,7 @@ XRZero-G0 is a VR-based system for collecting robot-free manipulation demonstrat
 
 ## News
 
-- **2026-12-05** — Added the UMI Viewer, a LeRobot v3 converter, and a bundled VR sample for offline playback.
+- **2026-12-05** — Added the UMI Viewer, a LeRobot v3 converter, a bundled VR sample, and the [EX001 robot model](assets/robots/ex001/).
 - **2026-06-15** — Released [XRZero-G0-3K](https://huggingface.co/datasets/x-square-robot/XRZero-G0-3K) on Hugging Face with **3,693 indexed robot-free demonstration episodes** across **20 tasks**.
 - **2026-04-14** — The XRZero-G0 technical report was posted to [arXiv](https://arxiv.org/abs/2604.13001).
 
@@ -63,7 +63,7 @@ ssh -N -L 8871:127.0.0.1:8871 <development-host>
 
 ### Load the EX001 robot model
 
-Use the bundled [EX001 URDF and meshes](assets/robots/ex001/) to display the robot during replay.
+To display the robot during replay, load [`ex001_robot.urdf`](assets/robots/ex001/ex001_robot.urdf). The [model directory](assets/robots/ex001/) contains all 77 referenced meshes.
 
 ```bash
 python tools/replay/serve.py --model assets/robots/ex001/ex001_robot.urdf
