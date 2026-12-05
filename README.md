@@ -61,7 +61,15 @@ On a remote machine, forward the loopback port through SSH before opening the sa
 ssh -N -L 8871:127.0.0.1:8871 <development-host>
 ```
 
-To display the EX001 robot, pass `--model /path/to/ex001_robot.urdf` when starting the viewer. Keep the model's referenced meshes next to the URDF at their relative paths. The target trajectories work without the robot asset.
+### Load the EX001 robot model
+
+Use the bundled [EX001 URDF and meshes](assets/robots/ex001/) to display the robot during replay.
+
+```bash
+python tools/replay/serve.py --model assets/robots/ex001/ex001_robot.urdf
+```
+
+The UMI Viewer applies the replay joint trajectories to the model. The model files are distributed under [Apache 2.0](assets/robots/ex001/LICENSE).
 
 ### Convert an XRZero-G0 recording
 
